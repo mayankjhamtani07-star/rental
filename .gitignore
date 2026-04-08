@@ -1,0 +1,23 @@
+# Ignore SMTP config with credentials
+SMTP.txt
+sendmail.ini
+
+# Ignore uploaded/local images that are large or personal
+gallery-store/
+gallery-Store3.jpg
+gallery-Store8.jpg
+gallery-Storev1.jpg
+
+# Keep the SQL dump
+!*.sql
+
+# Ignore trial/test folder
+trial/
+
+# Ignore PHP error logs
+*.log
+error_log
+
+# Ignore OS files
+.DS_Store
+Thumbs.db
