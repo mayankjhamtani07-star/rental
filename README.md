@@ -50,20 +50,42 @@ A full-stack villa rental booking platform built with PHP, MySQL, HTML, CSS, and
 
 ### 🔧 Admin Panel (`admin/`)
 
-| File | Functionality |
-|---|---|
-| `index.php` | Admin login with "Remember Me" cookie |
-| `dashboard.php` | Stats overview — total users, bookings, enquiries, villas, reviews, gallery images |
-| `addvilla.php` | Add new villa with main image, 3 gallery images, price, discount |
-| `viewvilla.php` | View, activate/deactivate villas |
-| `booking.php` | View all bookings with guest details |
-| `enquiry.php` | View all enquiry/contact form submissions |
-| `addgallery.php` | Upload new gallery images |
-| `viewgallery.php` | View and manage gallery images |
-| `addfaq.php` | Add new FAQs |
-| `viewfaq.php` | View, activate/deactivate FAQs |
-| `reviews.php` | View all user reviews |
-| `contact.php` / `cp.php` | Update site contact info (phone, email, Instagram, address) |
+#### Admin Login (`index.php`)
+- Secure login with username & password
+- **Remember Me** cookie to auto-fill credentials on next visit
+- Session-based authentication — redirects to dashboard if already logged in
+
+#### Dashboard (`dashboard.php`)
+- Overview stats — total registered users, bookings, enquiries, villas, reviews, gallery images
+- Quick snapshot of entire platform activity
+
+#### Villa Management
+- **Add Villa** (`addvilla.php`) — upload main image + 3 gallery images, set name, price, discount
+- **View Villas** (`viewvilla.php`) — see all villas, activate or deactivate them (controls visibility on homepage)
+
+#### Booking Management (`booking.php`)
+- View all bookings made by users
+- See guest name, phone, email, villa, check-in, check-out, amount
+
+#### Enquiry Management (`enquiry.php`)
+- View all contact/enquiry form submissions from users
+- See name, phone, email, and message
+
+#### Gallery Management
+- **Add Gallery** (`addgallery.php`) — upload new images to the public gallery
+- **View Gallery** (`viewgallery.php`) — manage all gallery images, activate/deactivate
+
+#### FAQ Management
+- **Add FAQ** (`addfaq.php`) — add new frequently asked questions with answers
+- **View FAQs** (`viewfaq.php`) — manage all FAQs, activate/deactivate visibility
+
+#### Reviews (`reviews.php`)
+- View all reviews submitted by users after their stay
+- See reviewer name, villa, star rating, message, and date
+
+#### Contact Info (`contact.php` / `cp.php`)
+- View current site contact details
+- Update phone number, email, Instagram handle, and address shown in the footer
 
 ---
 
