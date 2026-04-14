@@ -1,63 +1,114 @@
 # 🏖️ EscapeBay Travel — Villa Rental Website
 
-A full-stack villa rental booking platform built with PHP, MySQL, HTML, CSS, and JavaScript. Users can browse villas, make bookings, submit enquiries, and manage their profiles. Admins can manage villas, bookings, gallery, FAQs, and reviews via a dedicated dashboard.
+A full-stack villa rental booking platform built with PHP, MySQL, HTML, CSS, and JavaScript. Users can browse villas, check availability, make bookings, submit enquiries, and manage their profiles. Admins can manage everything via a dedicated dashboard.
+
+---
+
+## 🌐 Live Demo
+
+> Run locally via XAMPP — see [Local Setup](#️-local-setup)
 
 ---
 
 ## 📸 Features
 
-### User Side
-- Browse available villas with image sliders
-- Check availability by date and book directly
-- User registration & login system
-- Profile management (name, address, gender, etc.)
-- View booking history with check-in/check-out details
-- Submit reviews after stay
-- Contact/enquiry form
-- Gallery with lightbox viewer
-- Booking confirmation email sent automatically
-- FAQ section
-- Privacy Policy & Terms and Conditions pages
+### 👤 User Side
 
-### Admin Panel
-- Secure admin login
-- Dashboard with stats (users, bookings, enquiries, reviews, gallery)
-- Add/manage villas (with images, price, discount)
-- Manage gallery images
-- View and manage bookings
-- View enquiries and contact messages
-- Manage FAQs
-- Manage reviews
+#### Homepage (`index.php`)
+- Villa cards fetched from database with image sliders
+- Availability search by check-in / check-out date
+- Booking form with **conflict detection** — prevents double booking on same dates
+- Automatic **booking confirmation email** sent to guest after booking
+- **Enquiry / Contact form** — saves to DB + sends confirmation email to user
+- Customer **reviews** with star ratings displayed dynamically
+- **FAQ section** loaded from database
+- Google Maps embedded for 3 villa locations
+
+#### Login & Register (`login.php`)
+- Register with first name, last name, email, password
+- Login with email + password using session management
+- Navbar dynamically shows user dropdown or login button based on session
+
+#### Profile (`profile.php`)
+- View and update personal details — name, password, address, gender, birthday, marital status
+
+#### My Bookings (`bookings.php`)
+- View all past and upcoming bookings
+- Shows **Upcoming** or **Expired** status per booking
+- After stay — **"Share Your Experience"** review button appears (only if not already reviewed)
+- Star rating modal to submit review directly from booking history
+
+#### Gallery (`gallery.php`)
+- Images fetched from `gallery` database table
+- Lightbox viewer with previous/next navigation
+
+#### Other Pages
+- `privacy.php` — Privacy Policy
+- `terms.php` — Terms & Conditions
+
+---
+
+### 🔧 Admin Panel (`admin/`)
+
+| File | Functionality |
+|---|---|
+| `index.php` | Admin login with "Remember Me" cookie |
+| `dashboard.php` | Stats overview — total users, bookings, enquiries, villas, reviews, gallery images |
+| `addvilla.php` | Add new villa with main image, 3 gallery images, price, discount |
+| `viewvilla.php` | View, activate/deactivate villas |
+| `booking.php` | View all bookings with guest details |
+| `enquiry.php` | View all enquiry/contact form submissions |
+| `addgallery.php` | Upload new gallery images |
+| `viewgallery.php` | View and manage gallery images |
+| `addfaq.php` | Add new FAQs |
+| `viewfaq.php` | View, activate/deactivate FAQs |
+| `reviews.php` | View all user reviews |
+| `contact.php` / `cp.php` | Update site contact info (phone, email, Instagram, address) |
 
 ---
 
 ## 🛠️ Tech Stack
 
-| Layer      | Technology                        |
-|------------|-----------------------------------|
-| Backend    | PHP (procedural)                  |
-| Database   | MySQL                             |
-| Frontend   | HTML5, CSS3, JavaScript           |
-| Animations | GSAP, Lenis (smooth scroll)       |
-| Icons      | Font Awesome 6                    |
-| Email      | PHP `mail()` via XAMPP Sendmail   |
-| Server     | Apache (XAMPP)                    |
+| Layer | Technology |
+|---|---|
+| Backend | PHP (procedural) |
+| Database | MySQL |
+| Frontend | HTML5, CSS3, JavaScript |
+| Animations | GSAP, Lenis (smooth scroll) |
+| Icons | Font Awesome 6 |
+| Email | PHP `mail()` via XAMPP Sendmail + Gmail SMTP |
+| Server | Apache (XAMPP) |
 
 ---
 
 ## 🗄️ Database Tables
 
-| Table         | Description                        |
-|---------------|------------------------------------|
-| `reg`         | Registered users                   |
-| `villa`       | Villa listings                     |
-| `booking`     | Booking records                    |
-| `enquiry`     | Contact/enquiry form submissions   |
-| `review`      | User reviews                       |
-| `gallery`     | Gallery images                     |
-| `faq`         | Frequently asked questions         |
-| `contact`     | Site contact info (phone, email)   |
-| `admin_panel` | Admin credentials                  |
+| Table | Description |
+|---|---|
+| `reg` | Registered users (name, email, password, profile info) |
+| `villa` | Villa listings (name, images, price, discount, status) |
+| `booking` | Booking records (villa, guest, check-in, check-out, amount) |
+| `enquiry` | Contact/enquiry form submissions |
+| `review` | User reviews (name, villa, star rating, message, date) |
+| `gallery` | Gallery images (image name, status) |
+| `faq` | Frequently asked questions (question, answer, status) |
+| `contact` | Site contact info (phone, email, Instagram, address) |
+| `admin_panel` | Admin credentials |
+
+---
+
+## 🔁 Database Flow
+
+```
+User registers        →  reg table
+User logs in          →  session set (loginID, loginEmail)
+User books villa      →  conflict check → booking table → confirmation email sent
+User enquires         →  enquiry table → confirmation email sent
+User submits review   →  review table
+Admin adds villa      →  villa table
+Admin uploads image   →  gallery table
+Admin updates contact →  contact table
+```
 
 ---
 
@@ -70,7 +121,7 @@ A full-stack villa rental booking platform built with PHP, MySQL, HTML, CSS, and
 
 1. Clone the repository:
    ```bash
-   git clone https://github.com/your-username/rental.git
+   git clone https://github.com/mayankjhamtani07-star/rental.git
    ```
 
 2. Move the folder to your XAMPP `htdocs` directory:
@@ -79,8 +130,9 @@ A full-stack villa rental booking platform built with PHP, MySQL, HTML, CSS, and
    ```
 
 3. Import the database:
-   - Open `phpMyAdmin` → Create a database named `rental`
-   - Import the provided SQL file (if included)
+   - Open `http://localhost/phpmyadmin`
+   - Create a database named `rental`
+   - Click **Import** → select `rental (1).sql` → click **Go**
 
 4. Configure the database connection in `connection.php`:
    ```php
@@ -92,6 +144,11 @@ A full-stack villa rental booking platform built with PHP, MySQL, HTML, CSS, and
 6. Start Apache & MySQL in XAMPP, then visit:
    ```
    http://localhost/rental/
+   ```
+
+7. Admin panel:
+   ```
+   http://localhost/rental/admin/
    ```
 
 ---
@@ -125,33 +182,53 @@ This project uses PHP's `mail()` function via XAMPP's Sendmail with Gmail SMTP.
 
 ```
 rental/
-├── admin/              # Admin panel (dashboard, manage villas, bookings, etc.)
-├── images/             # Static images used in frontend
-├── gallery-store/      # Villa gallery images (uploaded via admin)
-├── index.php           # Homepage with booking & enquiry
-├── login.php           # Login/Register modal
-├── bookings.php        # User booking history
-├── profile.php         # User profile management
-├── gallery.php         # Public gallery page
-├── privacy.php         # Privacy policy
-├── terms.php           # Terms & conditions
-├── navbar.php          # Shared navigation bar
-├── footer.php          # Shared footer
-├── connection.php      # DB connection
-├── logout.php          # Session logout
-├── res.css             # Main stylesheet
-└── script.js           # Main JavaScript
+├── admin/                  # Admin panel
+│   ├── index.php           # Admin login
+│   ├── dashboard.php       # Stats dashboard
+│   ├── addvilla.php        # Add villa
+│   ├── viewvilla.php       # Manage villas
+│   ├── booking.php         # View bookings
+│   ├── enquiry.php         # View enquiries
+│   ├── addgallery.php      # Upload gallery images
+│   ├── viewgallery.php     # Manage gallery
+│   ├── addfaq.php          # Add FAQs
+│   ├── viewfaq.php         # Manage FAQs
+│   ├── reviews.php         # View reviews
+│   ├── contact.php         # View contact info
+│   ├── cp.php              # Update contact info
+│   ├── connection.php      # Admin DB connection
+│   ├── header.php          # Admin header
+│   ├── la.php              # Admin sidebar
+│   └── html.php            # Admin HTML head
+├── images/                 # Static frontend images
+├── gallery-store/          # Villa images uploaded via admin
+├── index.php               # Homepage
+├── login.php               # Login/Register modal
+├── bookings.php            # User booking history + reviews
+├── profile.php             # User profile management
+├── gallery.php             # Public gallery page
+├── privacy.php             # Privacy policy
+├── terms.php               # Terms & conditions
+├── navbar.php              # Shared navigation bar
+├── footer.php              # Shared footer
+├── connection.php          # DB connection
+├── logout.php              # Session logout
+├── lightbox.js             # Lightbox script
+├── res.css                 # Main stylesheet
+├── script.js               # Main JavaScript
+└── rental (1).sql          # Database dump
 ```
 
 ---
 
 ## ⚠️ Security Notes
 
-> This project was built for learning/portfolio purposes. Before deploying to production:
+> This project was built for **learning/portfolio purposes**. Before deploying to production:
 
 - Use **prepared statements** to prevent SQL injection
 - **Hash passwords** using `password_hash()` / `password_verify()`
 - Move DB credentials to environment variables (`.env`)
+- Remove plain-text password from admin "Remember Me" cookie
 - Enable HTTPS
 - Validate and sanitize all user inputs server-side
 
